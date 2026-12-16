@@ -8,6 +8,9 @@ build analysis files for two projects:
    (birth cohort x rural), following Sara & Priyanka (2023, *WBER* 37(4)).
 2. **First-born son and madrasah**: does a first-born boy lead families to
    send him, and the children after him, to madrasah?
+3. **First-born boys, son preference and madrasah**: first-born sex x
+   son-preference proxies, the stopping rule, and daughters with an older
+   brother.
 
 ## How to run
 
@@ -19,6 +22,7 @@ Run from the repository root, in order:
 | `do/01_harmonise_append.do` | Harmonises each module and **appends** MICS6 + MICS7 into `mics67_hh/hl/wm/bh/ch/fs.dta`. |
 | `do/02_project1_maternal_education.do` | Mother file (born 1971-88) + child file (every birth), stipend cohorts, first stage, reduced form, 2SLS. |
 | `do/03_project2_firstborn_madrasah.do` | Birth file with first-born sex + child schooling, family file, design checks, main estimates, IV. |
+| `do/04_project3_sonpref_madrasah.do` | District son-preference proxies, mother file (stopping rule), child file (older brothers); tests T1-T3. Run after 03. |
 
 The data are **appended** across waves (same unit, two surveys, `wave` = 6/7)
 and **merged** within a wave (household -> members -> women -> births ->
@@ -30,7 +34,8 @@ was checked against the SPSS files of both waves, and the merge logic was
 replicated on the real data in Python: all keys are unique, every
 interviewed woman matches her roster record, and birth-history children link
 to the roster for 100% of co-resident births. First results are in
-[`results/first_look.md`](results/first_look.md).
+[`results/first_look.md`](results/first_look.md) (projects 1-2) and
+[`results/first_look_project3.md`](results/first_look_project3.md).
 
 ## Harmonisation decisions
 
@@ -54,6 +59,10 @@ Lines marked `[GUESS]` in the code are choices to confirm. The main ones:
   in MICS7, so the two migration questions were probably asked differently.
 - **District**: MICS7's three city corporations are merged back into
   Dhaka and Chattogram districts so district codes match MICS6.
+- **Woman's age**: `WAGE` in the women's file is the 5-year age GROUP
+  (1 = 15-19 ... 7 = 45-49), not age in years. `w_age` uses `WB4`.
+- **Wants no more children** combines `UN5`/`UN7`; sterilised women skip
+  those questions and are counted as wanting no more.
 - **Weights** are used as supplied (each wave's weights average about 1).
   Wealth quintiles are within-wave.
 

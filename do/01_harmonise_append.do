@@ -186,8 +186,8 @@ gen byte always_here = (WB15 == 95) if WB15 < 99
 gen byte yrs_here    = WB15 if WB15 < 95
 gen byte prev_place  = WB16 if inlist(WB16, 1, 2, 3)   // 1 city 2 town 3 rural
 gen int  birth_district = .
-keep wave HH1 HH2 LN WB3Y WDOB WDOI WAGE MA1 MSTATUS MA11 CM1 CEB CSURV ///
-     CDEAD WDOBFC WAGEM wmweight always_here yrs_here prev_place birth_district
+keep wave HH1 HH2 LN WB3Y WB4 WDOB WDOI WAGE MA1 MSTATUS MA11 CM1 CEB CSURV ///
+     CDEAD WDOBFC WAGEM UN5 UN7 CP2 CP4A CP4B wmweight always_here yrs_here prev_place birth_district
 tempfile wm6
 save `wm6'
 
@@ -200,8 +200,8 @@ gen byte always_here = (WB8U == 9) if inlist(WB8U, 1, 2, 9)
 gen byte yrs_here    = cond(WB8U == 2, WB8N, cond(WB8U == 1, 0, .)) if WB8N < 90
 gen byte prev_place  = WB9 if inlist(WB9, 1, 2, 3)     // 1 city corp 2 town 3 rural
 gen int  birth_district = WB5A if WB5A < 98            // MICS7 only
-keep wave HH1 HH2 LN WB3Y WDOB WDOI WAGE MA1 MSTATUS MA11 CM1 CEB CSURV ///
-     CDEAD WDOBFC WAGEM wmweight always_here yrs_here prev_place birth_district
+keep wave HH1 HH2 LN WB3Y WB4 WDOB WDOI WAGE MA1 MSTATUS MA11 CM1 CEB CSURV ///
+     CDEAD WDOBFC WAGEM UN5 UN7 CP2 CP4A CP4B wmweight always_here yrs_here prev_place birth_district
 tempfile wm7
 save `wm7'
 
@@ -211,13 +211,28 @@ append using `wm7'
 * birth year: reported year, else from the imputed CMC date of birth
 gen int w_byear = WB3Y if WB3Y < 9000
 replace w_byear = 1900 + floor((WDOB - 1)/12) if missing(w_byear)
-gen byte w_age  = WAGE
+* WAGE is the 5-year age GROUP (1 = 15-19 ... 7 = 45-49); WB4 is age in years
+gen byte w_age  = WB4 if WB4 < 98
+replace  w_age  = floor((WDOI - WDOB)/12) if missing(w_age)
+rename WAGE w_agegroup
 * WAGEM = derived age at first union (from WDOM/WDOB); MA11 alone is only
 * filled when the date of first union is unknown
 gen byte afu    = WAGEM if WAGEM < 90
 gen byte ever_married = inlist(MSTATUS, 1, 2) if MSTATUS < .
 replace  CEB = 0 if CM1 == 2 & missing(CEB)
 label var w_byear "Woman's year of birth"
+
+* fertility preference (for the son-preference project, 04_)
+* UN5 (pregnant) / UN7 (not pregnant): 1 wants another, 2 no more,
+* 3 cannot get pregnant, 8 undecided. Sterilised women skip UN: count as no more.
+gen byte sterilised   = (CP4A == "A" | CP4B == "B")
+gen byte wants_nomore = .
+replace  wants_nomore = 1 if UN5 == 2 | UN7 == 2 | sterilised
+replace  wants_nomore = 0 if (UN5 == 1 | UN7 == 1) & !sterilised
+gen byte using_fp     = (CP2 == 1) if inlist(CP2, 1, 2)
+label var wants_nomore "Wants no more children (incl. sterilised)"
+label var using_fp     "Currently using contraception"
+drop UN5 UN7 CP2 CP4A CP4B
 label var afu     "Age at first union"
 
 merge m:1 wave HH1 HH2 using `hhvars', keep(3) nogen
