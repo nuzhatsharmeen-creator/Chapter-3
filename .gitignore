@@ -1,0 +1,8 @@
+# Raw and derived MICS microdata are not committed (UNICEF terms of use)
+data/raw/**/*.sav
+data/raw/**/*.dta
+data/raw/**/*.zip
+data/derived/*.dta
+data/derived/*.log
+*.smcl
+.DS_Store
