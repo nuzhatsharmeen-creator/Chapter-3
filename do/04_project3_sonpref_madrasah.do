@@ -41,6 +41,8 @@ set more off
 capture log close
 
 global OUT "data/derived"
+* 1 = run the tests (sections 4-6) on Muslim households only
+global MUSLIM_ONLY 0
 log using "$OUT/04_project3.log", replace text
 
 * women's file keyed like the birth history (LN = mother's line = mline)
@@ -160,6 +162,7 @@ save "$OUT/p3_children.dta", replace
 4. T1: first-born sex x son preference -> madrasah
 ------------------------------------------------------------------------------*/
 use "$OUT/p3_children.dta", clear
+if $MUSLIM_ONLY keep if muslim == 1
 local C "i.m_byear w_edu_years i.rural##i.muslim i.windex5 i.division i.wave"
 
 * first-born, ages 5-12 (no marriage selection)
@@ -185,6 +188,7 @@ foreach z in z_sp_lastson_all z_relig_dist {
 5. T2: stopping rule
 ------------------------------------------------------------------------------*/
 use "$OUT/p3_mothers.dta", clear
+if $MUSLIM_ONLY keep if muslim == 1
 local C "i.m_byear w_edu_years i.rural##i.muslim i.windex5 i.division i.wave"
 
 * mothers whose first birth was 10+ years ago (most of the stopping decided)
@@ -207,6 +211,7 @@ regress ceb_bh i.fb_male##(i.muslim i.rural i.division) w_edu_years ///
 6. T3: daughters with an older brother
 ------------------------------------------------------------------------------*/
 use "$OUT/p3_children.dta", clear
+if $MUSLIM_ONLY keep if muslim == 1
 local C "i.m_byear w_edu_years i.rural##i.muslim i.windex5 i.division i.wave"
 
 * later-born girls; birth-order x number-of-older-siblings FE make the
@@ -222,6 +227,14 @@ foreach y in attend madrasah_u {
     regress `y' i.has_older_bro##i.female `C' i.c_age i.border ///
         if border >= 2 & age512 [pw = hhweight], vce(cluster psu_id)
 }
+* mechanism (descriptive, brother's school is a choice too): girls 5-12 who have
+* an older brother, by whether ANY brother aged 5-17 at home is in madrasah
+bysort wave HH1 HH2 mline: egen byte bro_madr = max(cond(male == 1, madrasah_u, .))
+gen byte ob_madr   = (has_older_bro == 1 & bro_madr == 1)
+gen byte ob_nomadr = (has_older_bro == 1 & bro_madr != 1)
+regress madrasah_u ob_madr ob_nomadr `C' i.c_age i.border ///
+    if female & border >= 2 & age512 [pw = hhweight], vce(cluster psu_id)
+
 * married-out: is a 13-17 year-old daughter still at home?
 regress coresident has_older_bro `C' i.age_child i.border ///
     if female & border >= 2 & alive == 1 & inrange(age_child, 13, 17) ///

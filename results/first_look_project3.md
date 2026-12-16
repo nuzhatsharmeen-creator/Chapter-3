@@ -102,3 +102,57 @@ where married-out girls make the comparison harder.
 - Test whether the older-brother effect on girls works through the brother
   himself being in madrasah (siblings at the same school).
 - Check the 2019 and 2025 questionnaires for how madrasahs were coded.
+
+## Rerun: Muslim families only
+
+Muslim families make up about 90% of the births. The controls are the same,
+minus the Muslim terms. Set `global MUSLIM_ONLY 1` in `04_` to run this.
+
+**T1. First-born child, age 5-12, madrasah** (mean 14.8%):
+
+| | First-born boy | Interaction |
+|---|---|---|
+| Baseline | **+3.7 pp** (0.6) | |
+| MICS6 only | +3.1 (0.7) | |
+| MICS7 only | +4.4 (1.0) | |
+| x last-birth son share (per SD) | | -0.5 (0.6) |
+| x stopping gap (per SD) | | -0.6 (0.6) |
+| x religiosity (per SD) | | +1.2 (0.6) |
+
+**Second-born child.** Having a first-born brother changes madrasah
+attendance by +0.5 pp (0.9) for second-born boys and by about +1.6 pp for
+second-born girls (not significant).
+
+**T2. Stopping rule.** A first-born boy means -0.149 births (0.011) and a
++3.3-month (0.3) longer gap before the second birth. Mothers with two girls
+are +16.4 pp more likely to have a third birth. Neither result varies with
+the son-preference measures.
+
+**T3. Later-born children with an older brother:**
+
+| Outcome | Girls 5-12 | Girls 13-17 | Boys 5-12 |
+|---|---|---|---|
+| Years of schooling | **+0.05** (0.02) | **+0.17** (0.05) | -0.04 (0.02) |
+| Madrasah (0 if not attending) | **+1.8 pp** (0.7) | -0.6 (0.8) | +0.6 (0.7) |
+| Madrasah, among those attending | **+1.8 pp** (0.7) | -0.9 (0.9) | +0.9 (0.7) |
+| Still at home (girls 13-17) | | -1.5 pp (0.9) | |
+
+**Mechanism (descriptive).** Girls aged 5-12 are compared with girls who
+have no older brother:
+
+- Girls whose older brother is in madrasah: **+32.7 pp** (1.9).
+- Girls whose older brother is not in madrasah: **-1.5 pp** (0.7).
+
+This is not causal, because the brother's school is chosen by the same
+family. It does show that the older-brother effect for girls runs through
+families where the brother himself is in madrasah.
+
+**Summary.** Restricting to Muslim families makes every result slightly
+stronger, but the conclusions are the same:
+
+- The first-born boy-girl madrasah gap rises with religiosity, not with son
+  preference.
+- Son-preference stopping is strong.
+- Younger girls with an older brother are about 1.8 pp (14%) more likely to
+  be in madrasah. That is concentrated in families where the brother goes
+  to madrasah.
