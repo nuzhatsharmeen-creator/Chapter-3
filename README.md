@@ -1,0 +1,69 @@
+# Chapter 3: Bangladesh MICS6 (2019) + MICS7 (2025)
+
+Stata do-files that harmonise and append the two Bangladesh MICS rounds, and
+build analysis files for two projects:
+
+1. **Intergenerational effects of maternal education**, using the Female
+   Secondary School Stipend Program (1994) exposure of the *mother*
+   (birth cohort x rural), following Sara & Priyanka (2023, *WBER* 37(4)).
+2. **First-born son and madrasah**: does a first-born boy lead families to
+   send him, and the children after him, to madrasah?
+
+## How to run
+
+Run from the repository root, in order:
+
+| File | What it does |
+|---|---|
+| `do/00_import_sav.do` | Converts the UNICEF `.sav` files to `.dta` (Stata 16+). See `data/raw/README.md` for where to put them. |
+| `do/01_harmonise_append.do` | Harmonises each module and **appends** MICS6 + MICS7 into `mics67_hh/hl/wm/bh/ch/fs.dta`. |
+| `do/02_project1_maternal_education.do` | Mother file (born 1971-88) + child file (every birth), stipend cohorts, first stage, reduced form, 2SLS. |
+| `do/03_project2_firstborn_madrasah.do` | Birth file with first-born sex + child schooling, family file, design checks, main estimates, IV. |
+
+The data are **appended** across waves (same unit, two surveys, `wave` = 6/7)
+and **merged** within a wave (household -> members -> women -> births ->
+children) on `wave HH1 HH2` plus the line number. PSU and strata are made
+unique across waves (`psu_id`, `strata_id`).
+
+The do-files have not been run in Stata yet. Every variable name and code
+was checked against the SPSS files of both waves, and the merge logic was
+replicated on the real data in Python: all keys are unique, every
+interviewed woman matches her roster record, and birth-history children link
+to the roster for 100% of co-resident births. First results are in
+[`results/first_look.md`](results/first_look.md).
+
+## Harmonisation decisions
+
+Lines marked `[GUESS]` in the code are choices to confirm. The main ones:
+
+- **Years of schooling** come from the cumulative grade `ED5B` (and `ED6`,
+  grade completed), not the level `ED5A`, because MICS7 split MICS6's
+  "secondary/higher secondary" level in two. A grade not completed, or
+  "don't know", counts as grade - 1.
+- **Mother's schooling** comes from her own roster record in both waves:
+  the MICS7 women's file has no schooling questions.
+- **Madrasah** = school type `ED11 = 2` ("religious/faith organisation") for
+  children attending this school year. MICS has no separate madrasah code.
+  The share of attending 5-17 year-olds coded 2 doubles, from 8.2% (2019) to
+  17.5% (2025). Before reading that as a real trend, check whether the
+  questionnaire or interviewer instructions changed (for example, whether
+  Aliya madrasahs moved from "public/private" to "religious").
+- **Rural** is current residence, as in the paper. `rural_origin` (current
+  residence for women who never moved, otherwise their previous place) is a
+  robustness check. The "always lived here" share is 32% in MICS6 and 72%
+  in MICS7, so the two migration questions were probably asked differently.
+- **District**: MICS7's three city corporations are merged back into
+  Dhaka and Chattogram districts so district codes match MICS6.
+- **Weights** are used as supplied (each wave's weights average about 1).
+  Wealth quintiles are within-wave.
+
+## Known limits of the design with these data
+
+- Project 1: MICS women are 15-49, so the paper's placebo cohorts (born
+  1957-70) are not available. Cohort 3 (born 1971-79) comes mostly from
+  MICS6. There are only 36 clusters (birth year x rural), so use wild-cluster
+  bootstrap p-values (`boottest`).
+- Project 2: school type is asked only for the current school year; outcomes
+  exist only for children alive and living at home; first-born girls aged
+  13-17 are much less likely to still be at home; first-born sex changes
+  family size. See the warnings at the top of `03_`.
