@@ -23,6 +23,7 @@ Run from the repository root, in order:
 | `do/02_project1_maternal_education.do` | Mother file (born 1971-88) + child file (every birth), stipend cohorts, first stage, reduced form, 2SLS. |
 | `do/03_project2_firstborn_madrasah.do` | Birth file with first-born sex + child schooling, family file, design checks, main estimates, IV. |
 | `do/04_project3_sonpref_madrasah.do` | District son-preference proxies, mother file (stopping rule), child file (older brothers); tests T1-T3. Run after 03. |
+| `do/05_project3_causal_checks.do` | Balance of first-born sex, married-out girls (Lee and worst-case bounds), family-size checks. Run after 04. |
 
 The data are **appended** across waves (same unit, two surveys, `wave` = 6/7)
 and **merged** within a wave (household -> members -> women -> births ->
@@ -49,6 +50,8 @@ Lines marked `[GUESS]` in the code are choices to confirm. The main ones:
   the MICS7 women's file has no schooling questions.
 - **Madrasah** = school type `ED11 = 2` ("religious/faith organisation") for
   children attending this school year. MICS has no separate madrasah code.
+  `madrasah_u` is 0 for children not attending school and for children in
+  early childhood education (school type is not asked for them).
   The share of attending 5-17 year-olds coded 2 doubles, from 8.2% (2019) to
   17.5% (2025). Before reading that as a real trend, check whether the
   questionnaire or interviewer instructions changed (for example, whether

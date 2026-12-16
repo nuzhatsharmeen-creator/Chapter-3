@@ -1,6 +1,9 @@
 # First look at both projects (pooled MICS6 + MICS7)
 
-Run on 16 Dec 2026 with a Python copy of the do-files' logic (Stata has not
+Run on 16 Dec 2026 with a Python copy of the do-files' logic. Updated the
+same day after fixing two coding errors: children who never attended
+school had a missing attendance value instead of 0, and children in early
+childhood education had a missing madrasah value (Stata has not
 run these yet, so expect small differences). Weighted, SEs in parentheses.
 Project 1 clusters by mother's birth year x rural; project 2 clusters by PSU.
 Controls follow the do-files.
@@ -38,8 +41,8 @@ first-stage F = 39.7):
 |---|---|---|---|
 | Years of schooling | **0.15** (0.04) | **0.15** (0.03) | 0.10 (0.003) |
 | Grades behind for age | **-0.11** (0.04) | **-0.11** (0.03) | |
-| Attending school | 0.007 (0.004) | 0.005 (0.006) | |
-| In madrasah (0 if not attending) | 0.005 (0.006) | 0.014 (0.006) | |
+| Attending school | 0.008 (0.006) | 0.008 (0.007) | |
+| In madrasah (0 if not attending) | 0.004 (0.006) | 0.013 (0.006) | |
 
 Each extra year of mother's schooling raises her children's schooling by
 about 0.15 years, a little above the OLS association.
@@ -61,26 +64,26 @@ among their first two births are dropped.
 
 | Child | First-born girl | First-born boy |
 |---|---|---|
-| First-born | 10.3% | 11.5% |
-| Second-born boy | 11.1% | 10.9% |
-| Second-born girl | 9.6% | 10.9% |
-| 3rd+ boy | 12.1% | 13.1% |
-| 3rd+ girl | 10.6% | 11.6% |
+| First-born | 9.1% | 9.9% |
+| Second-born boy | 9.4% | 9.3% |
+| Second-born girl | 8.3% | 9.5% |
+| 3rd+ boy | 10.2% | 11.0% |
+| 3rd+ girl | 9.1% | 10.2% |
 
 **Regressions.**
-- **First-born child.** Boys are 1.7 pp (0.4) more likely to be in madrasah;
-  among those attending, 2.7 pp more. Among Muslim families it is 4.1 pp in
-  urban areas and about 1.1 pp in rural areas. First-born boys are also 5.8
-  pp less likely to attend school at all. Among first-borns this compares
+- **First-born child.** Boys are 1.2 pp (0.3) more likely to be in madrasah
+  (mean 9.5%); among those attending, 2.7 pp more. Among Muslim families it
+  is 3.3 pp in urban areas and about 0.5 pp in rural areas. First-born boys
+  are also 6.7 pp less likely to attend school at all. Among first-borns this compares
   boys with girls, so it is a gender gap, not yet a spillover.
 - **Second-born child.** Having a first-born brother changes madrasah
-  attendance by 0.0 pp (0.6) for second-born boys and by about +0.9 pp for
+  attendance by 0.0 pp (0.5) for second-born boys and by about +0.9 pp for
   second-born girls (the difference is not significant). The results for
   all later-born children are similar.
 - **IV, sibling on first-born's madrasah.** The instrument is useless here:
   first-born sex barely moves the first-born's madrasah status in the
-  sample where both children are observed (F = 0.1). Siblings' madrasah
-  attendance is strongly correlated (OLS 0.44), but that is family
+  sample where both children are observed (F = 0.0). Siblings' madrasah
+  attendance is strongly correlated (OLS 0.32), but that is family
   background, not a causal spillover.
 
 **So far.** Boys are somewhat more likely to be in madrasah. There is no

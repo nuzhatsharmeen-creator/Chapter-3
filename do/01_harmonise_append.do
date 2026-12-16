@@ -146,7 +146,8 @@ label var sec_complete "Completed grade 10 (SSC level)"
 
 * --- current attendance and school type -------------------------------------
 gen byte attend = (ED9 == 1) if inlist(ED9, 1, 2)
-replace  attend = 0 if ED4 == 2 & ED7 == 1          // age 3-24, never attended
+* never attended: ED7 (age 3-24 check) is blank for them, so use age directly
+replace  attend = 0 if ED4 == 2 & inrange(HL6, 3, 24)
 label var attend "Attending school, current school year (age 3-24)"
 
 gen byte cur_grade = ED10B if attend == 1 & ED10B < 90
@@ -160,11 +161,16 @@ label values school_type stype_l
 * madrasahs are coded 2 or 1/3 is not documented in the data. The share of
 * attending 5-17 year-olds coded 2 rises from ~8% (2019) to ~17% (2025):
 * check the two questionnaires/manuals before treating this as real change.
+gen byte ece_now = (attend == 1 & ED10A == 0)
+label var ece_now "Attending early childhood education (school type not asked)"
 gen byte madrasah = (school_type == 2) if school_type < .
 gen byte madrasah_u = madrasah
 replace  madrasah_u = 0 if attend == 0
+* [GUESS] ED11 is not asked for children in early childhood education (ECE),
+* mostly ages 4-6. Count them as not in madrasah; check results on ages 6-12.
+replace  madrasah_u = 0 if ece_now == 1
 label var madrasah   "In religious school | attending"
-label var madrasah_u "In religious school (0 if not attending)"
+label var madrasah_u "In religious school (0 if not attending or in ECE)"
 
 gen byte attend_prev = (ED15 == 1) if inlist(ED15, 1, 2)
 label var attend_prev "Attended school, previous school year"

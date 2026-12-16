@@ -92,6 +92,12 @@ bysort wave district: gen  double _n = _N
 bysort wave HH1 HH2:  egen double _sh = total(madrasah)
 bysort wave HH1 HH2:  gen  double _nh = _N
 gen double relig_lo = (_s - _sh) / (_n - _nh)
+* district mean, for households with no attending child of their own
+preserve
+collapse (mean) relig_dmean = madrasah, by(wave district)
+tempfile sp3d
+save `sp3d'
+restore
 * household-level leave-out value
 collapse (mean) relig_dist = relig_lo, by(wave HH1 HH2)
 label var relig_dist "District madrasah share of attenders 5-17 (own HH left out)"
@@ -130,6 +136,8 @@ merge 1:1 wave HH1 HH2 mline using `wmk', ///
 merge m:1 wave district using `sp1', keep(1 3) nogen
 merge m:1 wave district using `sp2', keep(1 3) nogen
 merge m:1 wave HH1 HH2  using `sp3', keep(1 3) nogen
+merge m:1 wave district using `sp3d', keep(1 3) nogen
+replace relig_dist = relig_dmean if missing(relig_dist)
 foreach v in sp_lastson_all sp_stopgap relig_dist {
     egen z_`v' = std(`v')
 }
@@ -150,6 +158,8 @@ label var has_older_bro "Has at least one older brother"
 merge m:1 wave district using `sp1', keep(1 3) nogen
 merge m:1 wave district using `sp2', keep(1 3) nogen
 merge m:1 wave HH1 HH2  using `sp3', keep(1 3) nogen
+merge m:1 wave district using `sp3d', keep(1 3) nogen
+replace relig_dist = relig_dmean if missing(relig_dist)
 foreach v in sp_lastson_all sp_stopgap relig_dist {
     egen z_`v' = std(`v')
 }
