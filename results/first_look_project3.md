@@ -140,8 +140,8 @@ the son-preference measures.
 **Mechanism (descriptive).** Girls aged 5-12 are compared with girls who
 have no older brother:
 
-- Girls whose older brother is in madrasah: **+32.7 pp** (1.9).
-- Girls whose older brother is not in madrasah: **-1.5 pp** (0.7).
+- Girls with an older brother, where a brother aged 5-17 at home is in madrasah: **+32.7 pp** (1.9).
+- Girls with an older brother, where no brother at home is in madrasah: **-1.5 pp** (0.7).
 
 This is not causal, because the brother's school is chosen by the same
 family. It does show that the older-brother effect for girls runs through
