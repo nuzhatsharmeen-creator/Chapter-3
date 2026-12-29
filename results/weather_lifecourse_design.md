@@ -51,3 +51,12 @@ Ortensi et al. (2025) use the 36-month SPEI and describe years at risk, birth ye
 Check: repeat an approximation of their model (marriage before 18, girls at risk from age 10, calendar years 1990-2016, five
 SPEI36 categories, December value, district effects, years at risk, linear birth year), in the MICS and in DHS 2004 and 2011,
 **without and with calendar-year effects**, with ordinary and placebo-weather p-values. This is a linear approximation, not a replication.
+
+## Extras, added after all results above were known and before estimating these
+A literature check found no Bangladesh study that compares ages of exposure for women's schooling, or follows mothers' own childhood
+weather to their children's schooling. These are labelled extras, not main tests, and use no first-step condition.
+- X1: women's schooling on dry and wet monsoons at 0-5, 6-10 and 11-17 **together** (6 estimates), MICS7 birth district; MICS6 current district as a check.
+- X2: children's grades completed (6 estimates) and attendance (6), ages 6-17, on their **mother's** exposure at the same three ages, MICS7, mother's birth district;
+  effects for mother's birth district, mother's birth year, and child age x sex.
+- Checks: rural x birth-year effects (the stipend began in 1994 and hit the same cohorts), and the main tests W1-W3 with rural x year effects.
+Placebo p-values; Holm within X1 (6) and X2 (12).
