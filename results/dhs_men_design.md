@@ -36,3 +36,10 @@ Weak: 787 metropolitan adults. 2004 alone is unlikely to settle the question.
 C1 x Rural for women and for men, against metropolitan and against all urban; girl-boy gaps by five-year
 birth group from 1955, to see whether the gap was already closing; without those still in school; metropolitan
 areas in the four city districts only.
+
+## Added before estimation, when the 2007 file arrived
+DHS 2007 also codes metropolitan areas (`hv026` = 0). The **main tests pool 2004 and 2007** with all fixed
+effects by round; each round is also shown alone. Births 1983-88 are 19-24 in 2007, so fewer are
+still in school. Sara and Priyanka's (2023, footnote 8) placebo on men is tried on 2007 with their design:
+C1, C2 x Rural, all urban as comparison, wealth x rural, cohort and division FE, clustered by birth
+year x rural; outcomes grade 10 and grade 14. Religion is not in the household member file.
