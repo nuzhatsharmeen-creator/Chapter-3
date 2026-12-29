@@ -13,3 +13,5 @@ shared under the same licence.
 
 Boundaries: Overture Maps, release 2026-12-16.0 (OpenStreetMap contributors).
 District values are area-weighted over the grid cells each district covers.
+
+`spei36_district_year.csv`: 36-month SPEI in December (`spei36_dec`), same source and method.
