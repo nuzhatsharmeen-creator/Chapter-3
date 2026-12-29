@@ -43,3 +43,11 @@ effects by round; each round is also shown alone. Births 1983-88 are 19-24 in 20
 still in school. Sara and Priyanka's (2023, footnote 8) placebo on men is tried on 2007 with their design:
 C1, C2 x Rural, all urban as comparison, wealth x rural, cohort and division FE, clustered by birth
 year x rural; outcomes grade 10 and grade 14. Religion is not in the household member file.
+
+## Added when the 2011 file arrived: 2011 not yet estimated, 2004 and 2007 already seen
+2011 has no metropolitan code but lists city corporations (`hv022`). Metropolitan = Dhaka, Chittagong,
+Khulna and Rajshahi. Barisal and Sylhet, which became city corporations later, count as other urban;
+including them is shown as a check. **The main tests now pool 2004, 2007 and 2011.** Because the 2004-07
+results were known, 2011 alone is the only fresh test and is reported separately.
+Checks of whether the girl-boy gap was already moving differently: pseudo-cohort (births 1976-79 against
+1971-75) and births 1960-79 with a linear trend.
