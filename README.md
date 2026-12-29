@@ -25,6 +25,15 @@ Run from the repository root, in order:
 | `do/04_project3_sonpref_madrasah.do` | District son-preference proxies, mother file (stopping rule), child file (older brothers); tests T1-T3. Run after 03. |
 | `do/05_project3_causal_checks.do` | Balance of first-born sex, married-out girls (Lee and worst-case bounds), family-size checks. Run after 04. |
 | `do/06_first_stage_by_wave.do` | Why the stipend effect on women's schooling is weaker in MICS7: residence questions, urban boundaries, first stage by wave. Run after 02. |
+| `do/07_shocks_stipend_schooling.do` | MICS6 only: dry and wet monsoons at ages 0-5, women's schooling, and whether the stipend cushioned them. Run after 01. |
+| `do/08_floods_stipend_schooling.do` | Same questions with expected flood exposure (`data/flood/`) in place of SPEI. Run after 01. |
+| `do/09_children_shocks.do` | MICS6 + MICS7: dry and wet monsoons, child labour and child discipline. Design in `results/children_shocks_design.md`, results in `results/children_shocks_results.md`. Run after 01. |
+| `do/10_children_stipend.do` | Mothers' stipend exposure, child labour and child discipline (MICS6 main, MICS7 check). Design in `results/children_stipend_design.md`, results in `results/children_stipend_results.md`. Run after 09. |
+| `do/11_robustness_men_births.do` | Men as a placebo for the stipend, grades affected, fertility at equal ages, drought replication. **Read `results/robustness.md` before using the stipend estimates.** Run after 01. |
+| `do/12_weather_stipend_gender.do` | Early weather x stipend with men as comparison, then children through mothers and fathers. Results in `results/weather_stipend_gender_results.md`. Run after 09. |
+| `do/13_metropolitan_comparison.do` | Repeats the girl-boy and men's comparisons with metropolitan areas only, because girls in smaller towns were eligible. Results in `results/metropolitan_check.md`. Run after 01 and 09. |
+| `do/14_dhs_men_comparison.do` | DHS 2004, 2007, 2011: the stipend with men and metropolitan areas as comparison. Results in `results/dhs_men_results.md`. Stands alone. |
+| `do/15_weather_lifecourse.do` | Weather on marriage, first birth, schooling, work and children's schooling, without the stipend. Results in `results/weather_lifecourse_results.md`; placebo p-values from `py/lifecourse/`. |
 
 The data are **appended** across waves (same unit, two surveys, `wave` = 6/7)
 and **merged** within a wave (household -> members -> women -> births ->
@@ -36,7 +45,8 @@ was checked against the SPSS files of both waves, and the merge logic was
 replicated on the real data in Python: all keys are unique, every
 interviewed woman matches her roster record, and birth-history children link
 to the roster for 100% of co-resident births. First results are in
-[`results/first_look.md`](results/first_look.md) (projects 1-2) and
+[`results/first_look.md`](results/first_look.md) (projects 1-2),
+[`results/shocks_first_look.md`](results/shocks_first_look.md) (weather shocks) and
 [`results/first_look_project3.md`](results/first_look_project3.md).
 
 ## Harmonisation decisions
