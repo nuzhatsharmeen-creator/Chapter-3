@@ -36,9 +36,15 @@ Long moves match. The gap is entirely local moves, which MICS7 mostly records
 as "always lived here". It is also a marriage-move gap: among never-married
 women aged 15-49 the "always" share is 90% and 93%, but among currently
 married women 20% and 67%. It appears in every division. It is not a coding
-problem: only 1 "no response" is mixed into the MICS7 code. Whether the
-question wording or interviewer training changed is not known, because the
-MICS7 questionnaire has not been checked.
+problem: only 1 "no response" is mixed into the MICS7 code.
+
+It is not the wording either. Both questionnaires ask "How long have you been
+continuously living in (name of current city, town or village of residence)?"
+with an "always / since birth" option. Differences in the form are small:
+MICS7 records months or years, asks for the previous district rather than
+division, and asks place of birth earlier in the interview. That leaves how
+interviewers applied the question, which the reports do not explain. UNICEF's
+MICS7 report publishes the same pattern (69% of women 15-49 "never migrated").
 
 So `rural_school` works in MICS6, but in MICS7 it leaves many women who
 married into town classified by their current residence.
@@ -61,7 +67,10 @@ the household roster agree for 99.9% of women and give the same estimate.
 
 MICS6 was sampled from the 2011 census and MICS7 from the 2022 census. The
 urban population share in the data rises from 22% to 29%, and in 61 of 64
-districts. Births 1976-88, current residence:
+districts. Each survey used the urban definition of its own census. The MICS7
+report (Appendix A) notes that between the censuses urban households rose from
+7.5 to 13.2 million and city corporations from 6 to 12, "reflecting urban
+expansion and administrative restructuring". Births 1976-88, current residence:
 
 | | MICS6 | MICS7 |
 |---|---|---|
@@ -83,8 +92,8 @@ fix this, because a woman who never moved is still classified by today's label.
   lowers the MICS6 estimate only from 1.14 to 0.91. Simple relabelling
   therefore explains about a quarter of the gap; the rest could be sampling
   noise, who moved to towns, or which places were relabelled.
-- Actual boundary changes have not been observed. They are inferred from the
-  census frames and district urban shares.
+- The reports confirm that urban areas expanded, but not which clusters were
+  relabelled. That is inferred from district urban shares.
 - School-age residence still gives a weaker MICS7 estimate in low-growth
   districts (0.44, SE 0.25, against 1.50 in MICS6), as expected if local moves
   are missing there.
@@ -96,3 +105,6 @@ fix this, because a woman who never moved is still classified by today's label.
    Do not pool the waves for the first stage.
 3. To repair MICS7: use its cluster GPS file (free from UNICEF, on
    registration) to classify clusters by older urban boundaries.
+
+Sources: Bangladesh MICS 2019 and MICS 2025 Survey Findings Reports (sample
+design appendix and women's questionnaire), www.unicef.org/bangladesh.
