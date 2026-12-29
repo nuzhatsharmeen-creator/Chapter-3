@@ -2,13 +2,14 @@
 
 29 Dec 2026. MICS6, 29,914 women born 1971-88, completed years of schooling,
 women's weights, SEs clustered by district in parentheses. Computed in Python;
-`do/07_shocks_stipend_schooling.do` has the same logic but has not been run in
+`do/07` (SPEI) and `do/08` (floods) have the same logic but have not been run in
 Stata.
 
 **In short.** There is no evidence that the stipend cushioned early-childhood
 shocks, but the test is too imprecise to rule it out. Dry monsoons may lower
 schooling, by 0.1 to 0.2 years each; the evidence is mixed. Wet monsoons show
-no clear effect. SPEI wetness misses the 1988 flood, so it cannot stand in for floods.
+no clear effect. SPEI wetness misses the 1988 flood, so section 5 uses a flood
+measure instead, with the same answer.
 
 ## Set-up
 
@@ -80,7 +81,40 @@ looking at the main result.
 | 1998 | over two thirds | -0.11 | 0 of 64 |
 
 Floods here also come from rain upstream, outside Bangladesh. A flood question
-needs flood records or a river-based measure.
+needs flood records or a river-based measure (section 5).
+
+## 5. Floods
+
+No source found gives flooded area by district and year for 1971-93. The best
+available measure is **expected** exposure: the share of Bangladesh flooded in
+each year (Flood Forecasting and Warning Centre, FFWC), summed over ages 0-5,
+times the share of the woman's greater district open to flooding deeper than
+90 cm in a normal flood (Rogers et al. 1989). SEs are clustered by the 20
+greater districts. Below, estimates are scaled to one 1988-size flood (61% of
+the country) in a district that is 60% flood-prone, such as Dhaka or Sylhet.
+
+| Years of schooling, per 1988-size flood | Estimate |
+|---|---|
+| Floods at ages 0-5 | -0.17 (0.19) |
+| Floods at ages 0-5, flood-prone trends | -0.12 (0.14) |
+| Floods at ages 0-5, division x birth-year FE | 0.17 (0.13) |
+| Floods at ages 0-2 | -0.24 (0.18) |
+| Placebo: six years before birth | 0.19 (0.24) |
+| Floods x C1 x Rural (positive = cushioning) | -0.36 (0.31) |
+| Same, born 1976-88 | 0.14 (0.70) |
+
+No clear effect of floods and no evidence of cushioning. Again only cushioning
+of about 0.9 years per flood would be detected reliably.
+
+**Why this cannot be fixed with these cohorts.** Every woman born 1983-88 lived
+through both the 1987 and the 1988 flood by age 5. "Stipend cohort" and
+"flooded in childhood" therefore nearly coincide (correlation 0.79 for the
+national flood measure), so the data can barely separate them.
+
+Caveats: 1979 and 1981 have no published figure (set to 7%; using 0 or 20%
+does not change the reading). The measure is not observed flooding, and
+greater-district flood-proneness was read from the text of Banerjee (2006),
+Table A.4, and should be checked against the page.
 
 ## Limits
 
@@ -91,5 +125,8 @@ needs flood records or a river-based measure.
 - Dry years are mostly national (63 of 64 districts in 1972, 57 in 1989, 56 in
   1992), so little variation is left once birth years are compared.
 
-Sources: SPEIbase v2.11 (https://spei.csic.es/spei_database_2_11);
+Sources: FFWC Annual Flood Report 2012, Table 1.1
+(https://api.ffwc.gov.bd/assets/annual-reports/annual12.pdf); Banerjee (2006)
+(https://economics.ucr.edu/wp-content/uploads/2019/11/LopamudraBanerjee12-8.06.pdf);
+SPEIbase v2.11 (https://spei.csic.es/spei_database_2_11);
 Banglapedia, "Flood" (https://en.banglapedia.org/index.php?title=Flood).

@@ -26,6 +26,7 @@ Run from the repository root, in order:
 | `do/05_project3_causal_checks.do` | Balance of first-born sex, married-out girls (Lee and worst-case bounds), family-size checks. Run after 04. |
 | `do/06_first_stage_by_wave.do` | Why the stipend effect on women's schooling is weaker in MICS7: residence questions, urban boundaries, first stage by wave. Run after 02. |
 | `do/07_shocks_stipend_schooling.do` | MICS6 only: dry and wet monsoons at ages 0-5, women's schooling, and whether the stipend cushioned them. Run after 01. |
+| `do/08_floods_stipend_schooling.do` | Same questions with expected flood exposure (`data/flood/`) in place of SPEI. Run after 01. |
 
 The data are **appended** across waves (same unit, two surveys, `wave` = 6/7)
 and **merged** within a wave (household -> members -> women -> births ->
