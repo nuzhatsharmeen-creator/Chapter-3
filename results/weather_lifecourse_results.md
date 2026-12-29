@@ -85,7 +85,35 @@ Weather before birth shows no effect (-0.4 (0.3), p 0.36), which is in its favou
 | Children's schooling | weak lead for boys | both MICS |
 | Child labour, discipline | no effect | `children_shocks_results.md` |
 
-Children's outcomes through their mothers' adolescent weather were not run: the design required W1 or W3 to pass first.
+## 6. Labelled extras: age of exposure, and mothers to children
+Added after the results above were known (`py/lifecourse/6_extras.py`; not in the do-file). No earlier Bangladesh study of either was found. None passes.
+
+**Women's schooling in years, all ages of exposure together, per shock**
+
+| Age at exposure | MICS7 dry | MICS7 wet | MICS6 dry | MICS6 wet |
+|---|---|---|---|---|
+| 0-5 | 0.10 (0.05) | 0.11 (0.07) | -0.08 (0.08) | -0.04 (0.10) |
+| 6-10 | 0.12 (0.05) | 0.04 (0.07) | 0.07 (0.06) | 0.04 (0.07) |
+| 11-17 | 0.08 (0.04) | -0.10 (0.07) | 0.04 (0.04) | -0.03 (0.07) |
+
+All placebo p are 0.22 or more. Signs at 0-5 differ between waves, so the negative drought estimate for births 1971-88 in MICS6 (`robustness.md`) does not carry over
+to all cohorts or to district of birth.
+
+**Children 6-17 on their mother's childhood weather** (MICS7, 48,238 children living with their mother, mother's birth district)
+
+| Mother's age at exposure | Grades, dry | Grades, wet | Attending, dry (pp) | Attending, wet (pp) |
+|---|---|---|---|---|
+| 0-5 | 0.01 (0.02) | -0.03 (0.02) | 0.7 (0.4) | 0.9 (0.4) |
+| 6-10 | 0.00 (0.03) | 0.00 (0.03) | 0.4 (0.3) | 0.5 (0.4) |
+| 11-17 | 0.01 (0.02) | 0.00 (0.02) | 0.5 (0.3) | 0.1 (0.4) |
+
+Lowest placebo p 0.068, Holm 0.82. Effects on grades above about 0.1 of a grade would usually have been detected.
+
+**The stipend began in 1994 and reached the same cohorts.** Allowing rural and urban areas separate year effects changes nothing: marriage -0.11 (0.20) dry
+and 0.07 (0.25) wet; first birth 0.16 (0.19) and -0.17 (0.15); schooling 0.04 (0.04) and -0.11 (0.06). The weather results do not need the stipend.
+
+Child labour and punishment through mothers' weather at 11-17 were not run, because the design required W1 or W3 to pass first. Mothers' weather at 0-5
+was already null (`children_shocks_results.md`).
 
 ## Limits
 - SPEI is a half-degree grid built from few stations, so local shocks are blurred, which pushes estimates towards zero. It also misses floods:
