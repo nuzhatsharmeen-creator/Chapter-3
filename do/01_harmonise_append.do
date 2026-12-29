@@ -191,9 +191,12 @@ gen byte wave = 6
 gen byte always_here = (WB15 == 95) if WB15 < 99
 gen byte yrs_here    = WB15 if WB15 < 95
 gen byte prev_place  = WB16 if inlist(WB16, 1, 2, 3)   // 1 city 2 town 3 rural
+gen byte prev_division = WB17 if inrange(WB17, 10, 96)  // 96 = abroad
+gen int  prev_district = .                             // not asked in MICS6
 gen int  birth_district = .
 keep wave HH1 HH2 LN WB3Y WB4 WDOB WDOI WAGE MA1 MSTATUS MA11 CM1 CEB CSURV ///
-     CDEAD WDOBFC WAGEM UN5 UN7 CP2 CP4A CP4B wmweight always_here yrs_here prev_place birth_district
+     CDEAD WDOBFC WAGEM UN5 UN7 CP2 CP4A CP4B wmweight always_here yrs_here prev_place birth_district ///
+     prev_division prev_district
 tempfile wm6
 save `wm6'
 
@@ -201,13 +204,17 @@ use "$DTA/MICS7_wm.dta", clear
 keep if WM17 == 1
 gen byte wave = 7
 * WB8U unit (1 months, 2 years, 9 always/since birth/NO RESPONSE), WB8N number
-* [GUESS] WB8U = 9 read as "always" (MICS7 merges it with no response)
-gen byte always_here = (WB8U == 9) if inlist(WB8U, 1, 2, 9)
+* WB8U = 9 mixes "always" with no response, but WB8N separates them (95 =
+* always, 99 = no response). Among women born 1971-88 only 1 is a no response.
+gen byte always_here = (WB8U == 9 & WB8N == 95) if inlist(WB8U, 1, 2) | WB8N == 95
 gen byte yrs_here    = cond(WB8U == 2, WB8N, cond(WB8U == 1, 0, .)) if WB8N < 90
 gen byte prev_place  = WB9 if inlist(WB9, 1, 2, 3)     // 1 city corp 2 town 3 rural
 gen int  birth_district = WB5A if WB5A < 98            // MICS7 only
+gen int  prev_district  = WB10 if WB10 < 98            // 96 = abroad
+gen byte prev_division  = .                            // filled in 06_
 keep wave HH1 HH2 LN WB3Y WB4 WDOB WDOI WAGE MA1 MSTATUS MA11 CM1 CEB CSURV ///
-     CDEAD WDOBFC WAGEM UN5 UN7 CP2 CP4A CP4B wmweight always_here yrs_here prev_place birth_district
+     CDEAD WDOBFC WAGEM UN5 UN7 CP2 CP4A CP4B wmweight always_here yrs_here prev_place birth_district ///
+     prev_division prev_district
 tempfile wm7
 save `wm7'
 
@@ -255,6 +262,20 @@ replace  rural_origin = (prev_place == 3) if always_here == 0 & prev_place < .
 gen byte age_at_move = w_age - yrs_here if always_here == 0 & yrs_here < .
 label var rural_origin "Rural origin (current if never moved, else previous place)"
 label var age_at_move  "Age when moved to current place"
+
+* rural at SCHOOL AGE, the residence that decided stipend eligibility:
+*   always lived here, or moved here by age 10  -> current residence
+*   moved here after age 10                     -> previous place
+* [GUESS] women who moved at ages 11-15 get their previous place, because
+* most of those moves are at marriage. Women who moved more than once may
+* have grown up somewhere else: only the last move is recorded.
+* WARNING, MICS7: most local (within-division) moves, typically at marriage,
+* are recorded as "always lived here" (see 06_), so rural_school falls back
+* on current residence for many movers. Use it as the main definition in
+* MICS6 only.
+gen byte rural_school = rural if always_here == 1 | (always_here == 0 & age_at_move <= 10)
+replace  rural_school = rural_origin if always_here == 0 & age_at_move > 10 & age_at_move < .
+label var rural_school "Rural at school age (moved after 10: previous place)"
 
 * her own schooling, from her HL record (same question in both waves)
 preserve

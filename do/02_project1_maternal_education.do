@@ -34,8 +34,10 @@ Differences from the paper you should be aware of:
   - No placebo cohorts born 1957-1970 (MICS women are 15-49). [GUESS] use
     the MICS7 men file, an earlier MICS (2006/2012-13), or a pseudo-cohort
     placebo (e.g. treat 1974-76 as "treated" within cohort 3) instead.
-  - Rural is CURRENT residence, as in the paper. rural_origin (see 01_) is
-    offered as a robustness check.
+  - Rural is CURRENT residence, as in the paper. rural_school (residence at
+    school age, see 01_) is the better measure of eligibility in MICS6. In
+    MICS7 neither definition is clean: see 06_ and
+    results/first_stage_by_wave.md before pooling the waves.
 ==============================================================================*/
 version 15
 clear all
@@ -65,8 +67,12 @@ gen byte c2_rural = c2 * rural
 * same, with rural ORIGIN (robustness)
 gen byte c1_rorig = c1 * rural_origin
 gen byte c2_rorig = c2 * rural_origin
+* same, with rural at SCHOOL AGE
+gen byte c1_rsch = c1 * rural_school
+gen byte c2_rsch = c2 * rural_school
 
 egen int cl_byr = group(w_byear rural)        // paper's cluster
+egen int cl_byr_s = group(w_byear rural_school) // same, school-age residence
 egen int cl_byr_w = group(wave w_byear rural) // [GUESS] alternative: by wave too
 
 gen byte mline = LN                            // key used by the BH file
@@ -83,6 +89,7 @@ use "$OUT/mics67_bh.dta", clear
 rename male c_male
 merge m:1 wave HH1 HH2 mline using "$OUT/p1_mothers.dta", ///
       keepusing(w_byear cohort c1 c2 c1_rural c2_rural c1_rorig c2_rorig ///
+                c1_rsch c2_rsch cl_byr_s rural_school ///
                 rural rural_origin w_edu_years w_sec_complete w_age afu CEB ///
                 muslim windex5 division district survey_year psu_id ///
                 strata_id cl_byr cl_byr_w hhweight) ///
@@ -146,6 +153,13 @@ forvalues w = 6/7 {
 * robustness: rural origin instead of current residence
 regress w_edu_years c1_rorig c2_rorig i.rural_origin##(c.muslim i.windex5) ///
         `FE' [pw = wmweight], vce(cluster cl_byr)
+* rural at school age, pooled and by wave
+local XS "i.rural_school##(c.muslim i.windex5)"
+regress w_edu_years c1_rsch c2_rsch `XS' `FE' [pw = wmweight], vce(cluster cl_byr_s)
+forvalues w = 6/7 {
+    regress w_edu_years c1_rsch c2_rsch `XS' `FE' if wave == `w' ///
+            [pw = wmweight], vce(cluster cl_byr_s)
+}
 
 /*------------------------------------------------------------------------------
 4. INTERGENERATIONAL OUTCOMES: reduced form and 2SLS

@@ -24,6 +24,7 @@ Run from the repository root, in order:
 | `do/03_project2_firstborn_madrasah.do` | Birth file with first-born sex + child schooling, family file, design checks, main estimates, IV. |
 | `do/04_project3_sonpref_madrasah.do` | District son-preference proxies, mother file (stopping rule), child file (older brothers); tests T1-T3. Run after 03. |
 | `do/05_project3_causal_checks.do` | Balance of first-born sex, married-out girls (Lee and worst-case bounds), family-size checks. Run after 04. |
+| `do/06_first_stage_by_wave.do` | Why the stipend effect on women's schooling is weaker in MICS7: residence questions, urban boundaries, first stage by wave. Run after 02. |
 
 The data are **appended** across waves (same unit, two surveys, `wave` = 6/7)
 and **merged** within a wave (household -> members -> women -> births ->
@@ -56,10 +57,14 @@ Lines marked `[GUESS]` in the code are choices to confirm. The main ones:
   17.5% (2025). Before reading that as a real trend, check whether the
   questionnaire or interviewer instructions changed (for example, whether
   Aliya madrasahs moved from "public/private" to "religious").
-- **Rural** is current residence, as in the paper. `rural_origin` (current
-  residence for women who never moved, otherwise their previous place) is a
-  robustness check. The "always lived here" share is 32% in MICS6 and 72%
-  in MICS7, so the two migration questions were probably asked differently.
+- **Rural** is current residence, as in the paper. `rural_school` is
+  residence at school age: current residence if she always lived there or
+  moved by age 10, otherwise her previous place. Prefer it in MICS6. In MICS7
+  most local moves were recorded as "always lived here", and the urban
+  category is wider (2022 census frame, against 2011 in MICS6), so neither
+  definition is clean there. See
+  [`results/first_stage_by_wave.md`](results/first_stage_by_wave.md).
+  `rural_origin` (previous place for all movers) is kept as a check.
 - **District**: MICS7's three city corporations are merged back into
   Dhaka and Chattogram districts so district codes match MICS6.
 - **Woman's age**: `WAGE` in the women's file is the 5-year age GROUP
