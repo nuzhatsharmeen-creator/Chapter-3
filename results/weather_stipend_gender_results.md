@@ -7,8 +7,11 @@ by district in parentheses. Rural = current residence.
 
 **In short.** Early dry or wet monsoons do not explain who gained schooling under the stipend. None
 of the four women's tests or the four children's tests finds an effect. The cushioning test could only
-detect effects of 0.5-0.8 years per monsoon, so smaller ones remain possible. Separately, girls did
-catch up with boys in rural areas, but just as much in cities, where there was no stipend.
+detect effects of 0.5-0.8 years per monsoon, so smaller ones remain possible.
+
+> **Corrected 29 Dec:** section 2 first said girls caught up as much in cities "without the stipend". Girls in
+> smaller towns were eligible, and the metropolitan catch-up is small. See
+> [`metropolitan_check.md`](metropolitan_check.md).
 
 ## 1. Women compared with men, rural, born 1971-88 (years of schooling)
 
@@ -47,10 +50,10 @@ Schooling gain, born 1983-88 against 1971-79:
 | | Girls minus boys |
 |---|---|
 | Rural (stipend) | +0.86 (0.12) years |
-| Urban (no stipend) | +1.15 (0.32) years |
+| Urban (metropolitan and smaller towns together) | +1.15 (0.32) years |
 
-Comparing rural girls with rural boys alone would look like a large stipend effect. The same catch-up
-in cities suggests a national narrowing of the gender gap. Average years, by cohort (1971-79, 1980-82, 1983-88):
+The urban figure mixes metropolitan areas (not eligible, 0.15 (0.42)) with smaller towns (mostly eligible,
+1.82 (0.25)), so it does not show a catch-up without the stipend. Average years, by cohort (1971-79, 1980-82, 1983-88):
 
 | | 1971-79 | 1980-82 | 1983-88 |
 |---|---|---|---|

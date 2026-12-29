@@ -6,7 +6,9 @@ and has not been run in Stata. C1 x Rural = born 1983-88 (five years of stipend)
 
 **In short.** The stipend design has a serious problem: **men, who were not
 eligible, show the same schooling gain as women**. The women's estimate therefore
-cannot be credited to the stipend as it stands. Everything built on it
+cannot be credited to the stipend as it stands. (The women-minus-men column uses all urban areas,
+including towns where girls were eligible; see [`metropolitan_check.md`](metropolitan_check.md).
+There the stipend effect is neither shown nor ruled out.) Everything built on it
 (fertility, children) has the same problem. The drought result on women's
 schooling holds up better, but only modestly.
 
@@ -101,7 +103,7 @@ physical punishment.
 
 | Result | Verdict |
 |---|---|
-| Stipend raised women's schooling | Not supported as causal: men gain as much |
+| Stipend raised women's schooling | Not isolated by this design: men gain as much. Neither shown nor ruled out |
 | Stipend lowered fertility | Same problem, and smaller at equal ages |
 | Child labour null (stipend) | Not informative about the stipend itself |
 | Child labour null (early-life weather) | Stands: a rise above about 0.6 points per dry monsoon is unlikely |
