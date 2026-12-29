@@ -25,6 +25,7 @@ Run from the repository root, in order:
 | `do/04_project3_sonpref_madrasah.do` | District son-preference proxies, mother file (stopping rule), child file (older brothers); tests T1-T3. Run after 03. |
 | `do/05_project3_causal_checks.do` | Balance of first-born sex, married-out girls (Lee and worst-case bounds), family-size checks. Run after 04. |
 | `do/06_first_stage_by_wave.do` | Why the stipend effect on women's schooling is weaker in MICS7: residence questions, urban boundaries, first stage by wave. Run after 02. |
+| `do/07_shocks_stipend_schooling.do` | MICS6 only: dry and wet monsoons at ages 0-5, women's schooling, and whether the stipend cushioned them. Run after 01. |
 
 The data are **appended** across waves (same unit, two surveys, `wave` = 6/7)
 and **merged** within a wave (household -> members -> women -> births ->
@@ -36,7 +37,8 @@ was checked against the SPSS files of both waves, and the merge logic was
 replicated on the real data in Python: all keys are unique, every
 interviewed woman matches her roster record, and birth-history children link
 to the roster for 100% of co-resident births. First results are in
-[`results/first_look.md`](results/first_look.md) (projects 1-2) and
+[`results/first_look.md`](results/first_look.md) (projects 1-2),
+[`results/shocks_first_look.md`](results/shocks_first_look.md) (weather shocks) and
 [`results/first_look_project3.md`](results/first_look_project3.md).
 
 ## Harmonisation decisions
