@@ -106,8 +106,9 @@ the country) in a district that is 60% flood-prone, such as Dhaka or Sylhet.
 No clear effect of floods and no evidence of cushioning. Again only cushioning
 of about 0.9 years per flood would be detected reliably.
 
-**Why this cannot be fixed with these cohorts.** Every woman born 1983-88 lived
-through both the 1987 and the 1988 flood by age 5. "Stipend cohort" and
+**Why this cannot be fixed with these cohorts.** Every woman born 1983-87 lived
+through both the 1987 and the 1988 flood by age 5, and those born in 1988 were
+born in a flood year. "Stipend cohort" and
 "flooded in childhood" therefore nearly coincide (correlation 0.79 for the
 national flood measure), so the data can barely separate them.
 

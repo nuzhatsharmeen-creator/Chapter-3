@@ -61,8 +61,8 @@ natflood _pre -6 -1 .07                         // placebo: before birth
 natflood _lo  0  5 0                            // missing years set to 0
 natflood _hi  0  5 .20                          // missing years set to 20%
 
-* national floods hardly vary within the stipend cohort: born 1983-88 all
-* lived through both 1987 and 1988 by age 5
+* national floods hardly vary within the stipend cohort: born 1983-87 all
+* lived through both 1987 and 1988 by age 5; born 1988 saw the 1988 flood
 tabstat nat_05 nat_02, by(w_byear) stat(mean)
 
 foreach k in _05 _02 _35 _pre _lo _hi {
