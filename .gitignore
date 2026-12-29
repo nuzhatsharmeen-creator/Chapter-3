@@ -6,3 +6,5 @@ data/derived/*.dta
 data/derived/*.log
 *.smcl
 .DS_Store
+# DHS microdata: never commit (DHS Program terms of use)
+data/raw/dhs/
