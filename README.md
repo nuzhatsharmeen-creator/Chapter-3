@@ -29,6 +29,7 @@ Run from the repository root, in order:
 | `do/08_floods_stipend_schooling.do` | Same questions with expected flood exposure (`data/flood/`) in place of SPEI. Run after 01. |
 | `do/09_children_shocks.do` | MICS6 + MICS7: dry and wet monsoons, child labour and child discipline. Design in `results/children_shocks_design.md`, results in `results/children_shocks_results.md`. Run after 01. |
 | `do/10_children_stipend.do` | Mothers' stipend exposure, child labour and child discipline (MICS6 main, MICS7 check). Design in `results/children_stipend_design.md`, results in `results/children_stipend_results.md`. Run after 09. |
+| `do/11_robustness_men_births.do` | Men as a placebo for the stipend, grades affected, fertility at equal ages, drought replication. **Read `results/robustness.md` before using the stipend estimates.** Run after 01. |
 
 The data are **appended** across waves (same unit, two surveys, `wave` = 6/7)
 and **merged** within a wave (household -> members -> women -> births ->

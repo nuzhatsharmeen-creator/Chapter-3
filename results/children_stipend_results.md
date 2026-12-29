@@ -6,6 +6,9 @@ Python; `do/10_children_stipend.do` has the same logic and has not been run in S
 Percentage points unless stated, SEs clustered by district in parentheses. Each
 number is the effect of five years of stipend eligibility (C1 x Rural).
 
+> **Read [`robustness.md`](robustness.md) first.** Men, who were not eligible, show the same
+> schooling gain, so C1 x Rural may not isolate the stipend.
+
 **In short.** Neither main test finds an effect. Child labour does not change:
 0.4 (1.0). Physical punishment is 4.6 (2.9) lower, not significant. Any violent
 discipline, a secondary outcome, is 6.3 (1.9) lower. That is a promising lead, not a
