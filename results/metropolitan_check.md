@@ -1,5 +1,8 @@
 # Which urban areas are a fair comparison?
 
+> **Update:** the DHS, which identifies metropolitan areas, gives moderate support for a smaller stipend effect on
+> girls. See [`dhs_men_results.md`](dhs_men_results.md).
+
 29 Dec 2026. Years of schooling, current residence. Computed in Python;
 `do/13_metropolitan_comparison.do` has the same logic and has not been run in Stata. This
 check was added after the main results, prompted by Hahn et al. (p. 390): only **metropolitan**

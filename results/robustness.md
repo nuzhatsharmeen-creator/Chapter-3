@@ -1,5 +1,8 @@
 # How solid are the results?
 
+> **Update:** the DHS, which identifies metropolitan areas, gives moderate support for a smaller stipend effect on
+> girls. See [`dhs_men_results.md`](dhs_men_results.md).
+
 29 Dec 2026. MICS6 unless stated, SEs clustered by district in parentheses.
 Computed in Python; `do/11_robustness_men_births.do` covers the main parts
 and has not been run in Stata. C1 x Rural = born 1983-88 (five years of stipend) and rural.

@@ -32,6 +32,7 @@ Run from the repository root, in order:
 | `do/11_robustness_men_births.do` | Men as a placebo for the stipend, grades affected, fertility at equal ages, drought replication. **Read `results/robustness.md` before using the stipend estimates.** Run after 01. |
 | `do/12_weather_stipend_gender.do` | Early weather x stipend with men as comparison, then children through mothers and fathers. Results in `results/weather_stipend_gender_results.md`. Run after 09. |
 | `do/13_metropolitan_comparison.do` | Repeats the girl-boy and men's comparisons with metropolitan areas only, because girls in smaller towns were eligible. Results in `results/metropolitan_check.md`. Run after 01 and 09. |
+| `do/14_dhs_men_comparison.do` | DHS 2004, 2007, 2011: the stipend with men and metropolitan areas as comparison. Results in `results/dhs_men_results.md`. Stands alone. |
 
 The data are **appended** across waves (same unit, two surveys, `wave` = 6/7)
 and **merged** within a wave (household -> members -> women -> births ->
