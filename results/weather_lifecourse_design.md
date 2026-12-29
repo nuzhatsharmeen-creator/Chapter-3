@@ -44,3 +44,10 @@ rural and urban; births by 20 and total births; schooling exposure at 6-10; ever
 
 **Children through their mothers** (mother's exposure at 11-17 on children's schooling, labour and punishment) is run only if
 W1 or W3 passes, because it needs a first step.
+
+## Added after the 12 main tests, before estimating this check
+No main test passed (see the results note). Published DHS work finds that both dry and wet spells raise marriage hazards.
+Ortensi et al. (2025) use the 36-month SPEI and describe years at risk, birth year and division but no calendar-year effects.
+Check: repeat an approximation of their model (marriage before 18, girls at risk from age 10, calendar years 1990-2016, five
+SPEI36 categories, December value, district effects, years at risk, linear birth year), in the MICS and in DHS 2004 and 2011,
+**without and with calendar-year effects**, with ordinary and placebo-weather p-values. This is a linear approximation, not a replication.
