@@ -159,6 +159,7 @@ tempname pf
 tempfile base plac
 drop dry wet
 save `base'
+save "$OUT/children_outcomes.dta", replace     // used by 10_
 postfile `pf' shift lab_dry lab_wet phy_dry phy_wet using `plac'
 forvalues s = -100/0 {
     if `s' != 0 & `s' > -22 continue
