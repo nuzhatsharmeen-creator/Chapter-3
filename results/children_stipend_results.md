@@ -7,7 +7,8 @@ Percentage points unless stated, SEs clustered by district in parentheses. Each
 number is the effect of five years of stipend eligibility (C1 x Rural).
 
 > **Read [`robustness.md`](robustness.md) first.** Men, who were not eligible, show the same
-> schooling gain, so C1 x Rural may not isolate the stipend.
+> schooling gain, so C1 x Rural may not isolate the stipend. The urban controls here also include mothers
+> from towns where girls were eligible: see [`metropolitan_check.md`](metropolitan_check.md) for city-only controls.
 
 **In short.** Neither main test finds an effect. Child labour does not change:
 0.4 (1.0). Physical punishment is 4.6 (2.9) lower, not significant. Any violent

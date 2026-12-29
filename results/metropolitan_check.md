@@ -45,6 +45,31 @@ Against all urban areas, women's gap breaks at 1980, as Hahn et al. report, whil
 fits a stipend effect on women on top of a general rural catch-up. Against metropolitan areas,
 women's gap was also closing before 1980.
 
+## Children: the stipend tests have the same problem
+
+The mothers' stipend tests (C1 x Rural) used all urban mothers as controls, including those from
+eligible towns. MICS6 again, percentage points, with division instead of district FE and SEs by survey cluster:
+
+| Urban comparison group | Child labour | Physical punishment | Any violent discipline |
+|---|---|---|---|
+| All urban (original result) | 0.44 (0.99) | -4.55 (2.91) | -6.28 (1.94) |
+| City at school age (not eligible) | -0.66 (1.57) | -10.46 (5.59) | -11.67 (4.16) |
+| Other towns at school age | 1.03 (1.51) | -2.12 (3.40) | -3.94 (2.58) |
+| Metropolitan, current residence | -1.26 (2.19) | -4.90 (4.19) | -1.07 (2.60) |
+| Fathers (not eligible), metropolitan, current | -3.09 (1.81) | -8.49 (3.88) | -4.80 (2.43) |
+
+- **Child labour:** still no effect, but less precise (95% interval -3.7 to 2.4 points).
+- **Discipline:** the original null on punishment is not safe. The estimates are larger against city mothers.
+  They still cannot be credited to the stipend: only 254 of the comparison children have an older city mother,
+  the result disappears with current residence, and fathers' cohorts, who were not eligible, show falls too.
+- "City at school age" means urban in the four metropolitan districts if she did not move after age 10,
+  otherwise previous place recorded as "city". It is a better proxy than current residence, but
+  "city" can include non-metropolitan ones.
+- Women's own schooling against city women: 1.60 (0.43) years.
+
+**Not affected:** the tests of children's and parents' early weather, which never compare rural with urban, and the
+rural women-versus-men weather tests. The "urban as third comparison" row there is affected.
+
 ## How far to trust this
 - **MICS6 cannot identify metropolitan areas.** The proxy is urban clusters in Dhaka, Chattogram,
   Khulna and Rajshahi districts, which includes other towns.

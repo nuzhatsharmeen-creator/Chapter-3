@@ -2,7 +2,7 @@
 13_metropolitan_comparison.do
 Only METROPOLITAN areas were excluded from the stipend, so girls in smaller towns
 could get it (Hahn et al., p. 390). Repeats the girl-boy and men's comparisons
-with a metropolitan-only urban group. Run after 01.
+with a metropolitan-only urban group. Run after 01 and 09.
 Results: results/metropolitan_check.md
 
 metro is a PROXY.
@@ -14,7 +14,36 @@ metro is a PROXY.
 version 15
 clear all
 set more off
-capture log close
+capture 
+* D. children: mothers' stipend exposure with city-only urban controls, MICS6.
+*    City at school age: urban in the four districts if not moved after age 10,
+*    else previous place = city
+use "$OUT/mics67_wm.dta", clear
+keep if wave == 6 & inrange(w_byear, 1971, 1988) & rural_school < .
+gen byte stayed = (always_here == 1 | age_at_move <= 10)
+gen byte city = (rural_school == 0) & cond(stayed, inlist(district, 15, 26, 47, 81), prev_place == 1)
+gen byte c1 = inrange(w_byear, 1983, 1988)
+gen byte c2 = inrange(w_byear, 1980, 1982)
+gen C1R = c1*rural_school
+gen C2R = c2*rural_school
+forvalues k = 0/1 {
+    areg w_edu_years C1R C2R rural_school i.w_byear if rural_school == 1 | city == `k' ///
+         [pw = wmweight], absorb(division) vce(cluster psu_id)
+}
+rename LN mline
+keep wave HH1 HH2 mline w_byear rural_school city C1R C2R division psu_id
+tempfile m
+save `m'
+use "$OUT/children_outcomes.dta", clear
+keep if wave == 6 & src == 1 & mline < .
+merge m:1 wave HH1 HH2 mline using `m', keep(3) nogen
+foreach y in labour phys viol {
+    forvalues k = 0/1 {
+        areg `y' C1R C2R male i.w_byear i.age#i.rural_school if rural_school == 1 | city == `k' ///
+             [pw = wt], absorb(division) vce(cluster psu_id)
+    }
+}
+log close
 global OUT "data/derived"
 log using "$OUT/13_metropolitan.log", replace text
 
@@ -63,5 +92,34 @@ forvalues f = 0/1 {
          absorb(district) vce(cluster district)
     areg edu_years t1 t2 rural i.by if wave == 6 & F == `f' & area != 3 [pw = hhweight], ///
          absorb(district) vce(cluster district)
+}
+
+* D. children: mothers' stipend exposure with city-only urban controls, MICS6.
+*    City at school age: urban in the four districts if not moved after age 10,
+*    else previous place = city
+use "$OUT/mics67_wm.dta", clear
+keep if wave == 6 & inrange(w_byear, 1971, 1988) & rural_school < .
+gen byte stayed = (always_here == 1 | age_at_move <= 10)
+gen byte city = (rural_school == 0) & cond(stayed, inlist(district, 15, 26, 47, 81), prev_place == 1)
+gen byte c1 = inrange(w_byear, 1983, 1988)
+gen byte c2 = inrange(w_byear, 1980, 1982)
+gen C1R = c1*rural_school
+gen C2R = c2*rural_school
+forvalues k = 0/1 {
+    areg w_edu_years C1R C2R rural_school i.w_byear if rural_school == 1 | city == `k' ///
+         [pw = wmweight], absorb(division) vce(cluster psu_id)
+}
+rename LN mline
+keep wave HH1 HH2 mline w_byear rural_school city C1R C2R division psu_id
+tempfile m
+save `m'
+use "$OUT/children_outcomes.dta", clear
+keep if wave == 6 & src == 1 & mline < .
+merge m:1 wave HH1 HH2 mline using `m', keep(3) nogen
+foreach y in labour phys viol {
+    forvalues k = 0/1 {
+        areg `y' C1R C2R male i.w_byear i.age#i.rural_school if rural_school == 1 | city == `k' ///
+             [pw = wt], absorb(division) vce(cluster psu_id)
+    }
 }
 log close
